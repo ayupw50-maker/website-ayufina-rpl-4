@@ -1,0 +1,23 @@
+<?php
+require_once 'config.php';
+$services=$pdo->query("SELECT * FROM services WHERE active=1 ORDER BY price LIMIT 3")->fetchAll();
+$page_title='Beranda'; require 'header.php';
+?>
+<section class="hero mb-5">
+ <div class="row align-items-center"><div class="col-lg-8">
+ <span class="badge bg-light text-primary mb-3">Solusi Digital untuk Bisnis Anda</span>
+ <h1 class="display-5 fw-bold">Wujudkan Website Profesional Bersama WebKita</h1>
+ <p class="lead">Jasa pembuatan website untuk UMKM, sekolah, organisasi, dan perusahaan. Pilih layanan, konsultasi, lalu pesan secara online.</p>
+ <a href="services.php" class="btn btn-light btn-lg me-2">Lihat Paket Jasa</a>
+ <a href="register.php" class="btn btn-outline-light btn-lg">Mulai Pesan</a>
+ </div><div class="col-lg-4 text-center mt-4 mt-lg-0"><div class="display-1">💻</div><h4>Ide Anda, Website Kami</h4></div></div>
+</section>
+<div class="text-center mb-4"><h2 class="fw-bold">Layanan Populer</h2><p class="text-secondary">Pilih paket yang sesuai dengan kebutuhan Anda.</p></div>
+<div class="row g-4">
+<?php foreach($services as $s): ?><div class="col-md-4"><div class="card service-card p-3"><div class="card-body">
+<h4><?=e($s['name'])?></h4><p class="text-secondary"><?=e($s['description'])?></p><div class="price"><?=rupiah($s['price'])?></div>
+<a href="service-detail.php?id=<?=$s['id']?>" class="btn btn-primary mt-3">Lihat Detail</a>
+</div></div></div><?php endforeach; ?>
+</div>
+<section class="row g-4 mt-5 text-center"><div class="col-md-4"><h3>🎨</h3><h5>Desain Responsif</h5><p class="text-secondary">Tampilan nyaman di komputer dan smartphone.</p></div><div class="col-md-4"><h3>🤝</h3><h5>Konsultasi</h5><p class="text-secondary">Diskusikan kebutuhan website sebelum proyek dimulai.</p></div><div class="col-md-4"><h3>⚙️</h3><h5>Dapat Dikembangkan</h5><p class="text-secondary">Fitur dapat disesuaikan dengan kebutuhan proyek.</p></div></section>
+<?php require 'footer.php'; ?>
